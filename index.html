@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricelist - Hansol Gaming Store</title>
+  <style>
+    :root {
+      --bg-dark: #061024;
+      --bg-card: #0c1d3d;
+      --bg-card-2: #112954;
+      --accent: #00b7ff;
+      --accent-2: #38e8ff;
+      --gold: #ffd166;
+      --text: #f4f8ff;
+      --muted: #9eb7de;
+      --border: rgba(56, 232, 255, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0e2959 0%, var(--bg-dark) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(17, 41, 84, 0.95), rgba(6, 16, 36, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 183, 255, 0.16);
+      border: 1px solid var(--accent);
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .meta-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .meta-pill {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-2);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: linear-gradient(90deg, #0077ff, #00b7ff);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .game-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .game-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .game-currency {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(255, 209, 102, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .price-item {
+      background: linear-gradient(145deg, var(--bg-card-2), #091733);
+      border: 1px solid rgba(56, 232, 255, 0.2);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .price-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-2);
+    }
+
+    .item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .footer-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .payments {
+      color: var(--text);
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #00b7ff;
+      color: #041024;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transition: 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">HGS • Top Up Game Tercepat &amp; Terpercaya</div>
+      <h1>HANSOL GAMING STORE</h1>
+      <p class="subtitle">Proses Cepat &amp; Otomatis 24/7 • Murah, Aman &amp; Terpercaya</p>
+      <div class="meta-links">
+        <span class="meta-pill">IG: @HANSOLGAMINGSTORE</span>
+        <a class="meta-pill" href="https://hansolgamingstore.gamesquad.id" target="_blank" rel="noopener">
+          hansolgamingstore.gamesquad.id
+        </a>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="text"
+        placeholder="Cari game atau nominal (contoh: 1000 Gold, 400 Robux, 800 CP, 6480)..."
+      />
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" data-game="ALL">Semua Game</button>
+        <button class="tab-btn" data-game="BLOOD STRIKE">Blood Strike</button>
+        <button class="tab-btn" data-game="GENSHIN IMPACT">Genshin Impact</button>
+        <button class="tab-btn" data-game="CALL OF DUTY MOBILE">CODM</button>
+        <button class="tab-btn" data-game="ROBLOX">Roblox</button>
+        <button class="tab-btn" data-game="MOBILE LEGENDS">Mobile Legends</button>
+        <button class="tab-btn" data-game="FREE FIRE">Free Fire</button>
+      </div>
+    </div>
+
+    <div id="pricelistContainer"></div>
+
+    <div class="footer-box">
+      <div>Metode Pembayaran:</div>
+      <div class="payments">BNI • BRI • Alfamart • BCA • OVO • DANA • GoPay • Mandiri</div>
+      <div>Klik salah satu item harga untuk menyalin format order otomatis.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Format order disalin!</div>
+
+  <script>
+    const pricelistData = [
+      {
+        game: "BLOOD STRIKE",
+        currency: "PRICELIST BLOOD STRIKE GOLD",
+        items: [
+          { name: "100 Gold", price: "Rp12.845" },
+          { name: "300 Gold", price: "Rp36.534" },
+          { name: "500 Gold", price: "Rp61.223" },
+          { name: "1000 Gold", price: "Rp120.945" },
+          { name: "2000 Gold", price: "Rp239.889" },
+          { name: "5000 Gold", price: "Rp617.223" },
+          { name: "10000 Gold", price: "Rp1.225.000" },
+          { name: "25000 Gold", price: "Rp2.999.000" },
+          { name: "50000 Gold", price: "Rp5.890.000" },
+          { name: "100000 Gold", price: "Rp11.750.000" }
+        ]
+      },
+      {
+        game: "GENSHIN IMPACT",
+        currency: "PRICELIST GENESIS CRYSTALS",
+        items: [
+          { name: "60 Genesis Crystals", price: "Rp15.121" },
+          { name: "300 Genesis Crystals", price: "Rp71.323" },
+          { name: "980 Genesis Crystals", price: "Rp221.242" },
+          { name: "1980 Genesis Crystals", price: "Rp428.513" },
+          { name: "3280 Genesis Crystals", price: "Rp722.522" },
+          { name: "300+30 Chronal Nexus", price: "Rp71.323" },
+          { name: "980+110 Chronal Nexus", price: "Rp221.242" },
+          { name: "1980+260 Chronal Nexus", price: "Rp428.513" },
+          { name: "3280+600 Chronal Nexus", price: "Rp722.522" },
+          { name: "6480 Genesis Crystals", price: "Rp1.469.188" }
+        ]
+      },
+      {
+        game: "CALL OF DUTY MOBILE",
+        currency: "PRICELIST CP CODM",
+        items: [
+          { name: "800 CP", price: "Rp116.500" },
+          { name: "1373 CP", price: "Rp193.000" },
+          { name: "2060 CP", price: "Rp290.000" },
+          { name: "5618 CP", price: "Rp698.500" },
+          { name: "5280 + 2376 CP", price: "Rp960.326" },
+          { name: "1056 + 317 CP", price: "Rp185.065" },
+          { name: "1584 + 475 CP", price: "Rp278.098" },
+          { name: "2750 CP", price: "Rp366.000" },
+          { name: "7656 CP", price: "Rp955.000" },
+          { name: "15312 CP", price: "Rp1.905.000" }
+        ]
+      },
+      {
+        game: "ROBLOX",
+        currency: "PRICELIST ROBUX",
+        items: [
+          { name: "Voucher Roblox IDR 50.000", price: "Rp49.007" },
+          { name: "Voucher Roblox IDR 65.000", price: "Rp63.408" },
+          { name: "Voucher Roblox 100 Robux", price: "Rp78.131" },
+          { name: "Voucher Roblox IDR 100.000", price: "Rp97.013" },
+          { name: "Voucher Roblox 200 Robux", price: "Rp100.682" },
+          { name: "Voucher Roblox 400 Robux", price: "Rp137.352" },
+          { name: "Voucher Roblox 800 Robux", price: "Rp161.275" },
+          { name: "Voucher Roblox IDR 300.000", price: "Rp279.409" },
+          { name: "Voucher Roblox IDR 500.000", price: "Rp465.000" },
+          { name: "Voucher Roblox IDR 1.000.000", price: "Rp930.000" }
+        ]
+      },
+      {
+        game: "MOBILE LEGENDS",
+        currency: "PRICELIST DIAMONDS",
+        items: [
+          { name: "40 + 4 Diamonds", price: "Rp16.896" },
+          { name: "53 + 6 Diamonds", price: "Rp21.899" },
+          { name: "77 + 8 Diamonds", price: "Rp31.137" },
+          { name: "154 + 16 Diamonds", price: "Rp61.273" },
+          { name: "217 + 23 Diamonds", price: "Rp85.522" },
+          { name: "256 + 40 Diamonds", price: "Rp100.532" },
+          { name: "367 + 41 Diamonds", price: "Rp144.256" },
+          { name: "503 + 65 Diamonds", price: "Rp197.601" },
+          { name: "1708 + 302 Diamonds", price: "Rp663.396" },
+          { name: "4003 + 827 Diamonds", price: "Rp1.546.724" }
+        ]
+      },
+      {
+        game: "FREE FIRE",
+        currency: "PRICELIST DIAMONDS",
+        items: [
+          { name: "1450 Diamonds", price: "RP 193.000" },
+          { name: "2180 Diamonds", price: "RP 290.000" },
+          { name: "2720 Diamonds", price: "RP 345.817" },
+          { name: "3640 Diamonds", price: "RP 456.033" },
+          { name: "7290 Diamonds", price: "RP 911.885" },
+          { name: "8730 Diamonds", price: "RP 1.094.079" }
+        ]
+      }
+    ];
+
+    let activeGame = "ALL";
+    let searchQuery = "";
+
+    const container = document.getElementById("pricelistContainer");
+    const searchInput = document.getElementById("searchInput");
+    const tabs = document.querySelectorAll(".tab-btn");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function copyOrderText(game, item) {
+      const text = `Halo Hansol Gaming Store, saya mau order:\nGame: ${game}\nItem: ${item.name}\nHarga: ${item.price}`;
+      navigator.clipboard?.writeText(text);
+      showToast(`Disalin: ${game} - ${item.name}`);
+    }
+
+    function render() {
+      const q = searchQuery.trim().toLowerCase();
+      let html = "";
+
+      pricelistData.forEach((group) => {
+        if (activeGame !== "ALL" && group.game !== activeGame) return;
+
+        const filteredItems = group.items.filter(
+          (it) =>
+            !q ||
+            group.game.toLowerCase().includes(q) ||
+            it.name.toLowerCase().includes(q) ||
+            it.price.toLowerCase().includes(q)
+        );
+
+        if (filteredItems.length === 0) return;
+
+        html += `
+          <section class="game-section">
+            <div class="game-header">
+              <div class="game-title">${group.game}</div>
+              <div class="game-currency">${group.currency}</div>
+            </div>
+            <div class="price-grid">
+              ${filteredItems
+                .map(
+                  (it) => `
+                <div class="price-item" onclick='copyOrderText(${JSON.stringify(group.game)}, ${JSON.stringify(it)})'>
+                  <span class="item-name">${it.name}</span>
+                  <span class="item-price">${it.price}</span>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML =
+        html ||
+        `<div class="footer-box">Nominal atau game yang kamu cari tidak ditemukan.</div>`;
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeGame = btn.dataset.game;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
